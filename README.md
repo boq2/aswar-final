@@ -1,12 +1,13 @@
 # Fingerprint Scanner Application
 
-A Python application that captures fingerprint images from a serial fingerprint scanner device and generates multiple scaled versions of the captured image.
+A comprehensive Python application that captures fingerprint images from a serial fingerprint scanner device, generates multiple scaled versions, and provides advanced image enhancement capabilities.
 
 ## Features
 
 - **Serial Communication**: Automatically detects and connects to USB serial fingerprint scanners
 - **Real-time Fingerprint Capture**: Waits for finger placement and captures the image when ready
 - **Multiple Image Formats**: Generates various scaled versions of the captured fingerprint
+- **Advanced Image Enhancement**: Multiple enhancement algorithms to improve fingerprint quality
 - **BMP Output**: Saves images in BMP format with grayscale palette
 - **Configurable Settings**: Adjustable timeouts, polling intervals, and scaling factors
 
@@ -28,6 +29,10 @@ The application creates multiple versions of each captured fingerprint:
 
 - Python 3.6+
 - pyserial library
+- opencv-python (cv2)
+- numpy
+- matplotlib
+- Pillow (PIL)
 - Compatible fingerprint scanner with serial communication
 
 ## Installation
@@ -40,7 +45,7 @@ cd aswar-final
 
 2. Install required dependencies:
 ```bash
-pip install pyserial
+pip install pyserial opencv-python numpy matplotlib Pillow
 ```
 
 3. Connect your fingerprint scanner via USB
@@ -55,6 +60,41 @@ python py.py
 2. Place your finger on the scanner when prompted
 3. Wait for the image capture and processing to complete
 4. Check the generated BMP files in the same directory
+
+## Image Enhancement
+
+The project includes advanced fingerprint enhancement capabilities:
+
+### Enhancement Methods
+
+1. **Robust Enhancement**: Multi-step process with Gabor filtering, CLAHE, and conservative blending
+2. **Simple Enhancement**: CLAHE + histogram equalization (recommended for most cases)
+3. **Unsharp Mask Enhancement**: Sharpening technique for ridge enhancement
+4. **Morphological Enhancement**: Noise reduction and gap filling
+
+### Usage
+
+```python
+# Enhance a single image
+from fingerprint_enhancement_standalone import enhance_fingerprint_image
+enhance_fingerprint_image('finger_original.bmp')
+
+# Enhance all images in current directory
+from fingerprint_enhancement_standalone import enhance_all_fingerprints
+enhance_all_fingerprints()
+
+# Compare all enhancement methods
+from fingerprint_enhancement_standalone import compare_enhancement_methods
+compare_enhancement_methods('finger_original.bmp')
+```
+
+### Enhancement Features
+
+- **Conservative Processing**: Preserves ridge information while improving quality
+- **Multiple Algorithms**: Choose the best enhancement method for your specific needs
+- **Batch Processing**: Enhance multiple images at once
+- **Visual Comparison**: Side-by-side comparison of different enhancement methods
+- **Automatic Saving**: Enhanced images are automatically saved with descriptive names
 
 ## Configuration
 
@@ -75,12 +115,25 @@ The application automatically detects USB serial ports with the following patter
 
 If no USB serial ports are found, it falls back to `/dev/cu.usbserial-0001`.
 
+## Project Structure
+
+```
+aswar-final/
+├── py.py                                    # Main fingerprint scanner application
+├── fingerprint_enhancement.py               # Google Colab enhancement version
+├── fingerprint_enhancement_standalone.py    # Standalone enhancement tool
+├── README.md                                # Project documentation
+├── .gitignore                               # Git ignore configuration
+└── finger_*.bmp                            # Generated fingerprint images
+```
+
 ## Technical Details
 
 - **Image Format**: 4-bit per pixel (4bpp) captured from scanner, converted to 8-bit per pixel (8bpp) for output
 - **Serial Protocol**: Uses custom frame format with checksums
 - **Scaling Algorithm**: Pixel replication for upscaling
 - **Output Format**: BMP with grayscale palette
+- **Enhancement**: Multiple algorithms including CLAHE, Gabor filtering, and morphological operations
 
 ## Troubleshooting
 
